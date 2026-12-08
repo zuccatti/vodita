@@ -103,6 +103,8 @@ body{padding:0;margin:0}
 .tabs .nw{flex:0 0 auto;align-self:center;margin:0 8px;border:1px solid var(--border);border-radius:99px;padding:4px 12px!important;font-size:12px;opacity:.8!important}
 .giraO{margin-top:6px}
 .mic.on{background:var(--danger)}
+.ch.es{background:rgba(59,108,246,.18)}
+.item.lem{border-style:dashed}
 </style></head><body>
 <div class="wrap">
  <div class="phone"><div class="screen">
@@ -909,6 +911,10 @@ function render(){
    '<button class="'+(x.aj?"sel-aj":"")+'" data-i="'+x.i+'" data-v="aj" title="Ajustar">'+BK.aj+'</button>'+'</div></div>';
   });
  });
+const RL=LEMB[tabKey].filter(t=>st=="todos"&&(!q||norm(t+" estoque lembrete").includes(q)));
+ if(RL.length){const key=tabKey+"|__estoque",isOpen=open[key]!==undefined?open[key]:true;
+  h+='<div class="ch es" data-k="'+key+'" data-o="'+(isOpen?1:0)+'"><span>'+(isOpen?"▾":"▸")+'</span><span class="cn">Estoque · lembretes</span><span class="cs">📦</span></div>';
+  if(isOpen)RL.forEach(t=>{h+='<div class="item lem"><div class="txt">📷 '+esc(t)+'</div></div>'});}
  $("sum").innerHTML=filtering?'<span>Mostrando <b>'+shown+'</b> de '+total+'</span>':
   '<span class="f"><b>'+nF+'</b> faltam</span><span class="a"><b>'+nA+'</b> ajustar</span>';
  ocCount();save();$("list").innerHTML=h||'<div class="empty">Nenhum item com esse filtro.</div>';
@@ -929,6 +935,11 @@ const SV=(c,d)=>'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" str
  const IC={f:'<span class="bd f">'+SV("#fff",'<path d="M6 6l12 12M18 6L6 18"/>')+'</span>',
   aj:'<span class="bd a">'+SV("#000",'<path stroke-width="2.4" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>')+'</span>',
   ok:'<span class="bd k">'+SV("#fff",'<path d="M5 12.5l4.5 4.5L19 7.5"/>')+'</span>'};
+// Lembretes de estoque: nao entram no resumo, nos filtros nem na lista da folha. Acrescente novos itens aqui.
+const LEMB={
+ pre:["Tirar fotos do estoque das velas"],
+ pos:["Tirar fotos do estoque das velas"]
+};
 const OC={pre:[],pos:[]},TRASH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>';
 function ocCount(){$("ocn").textContent=OC[tabKey].length}
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");

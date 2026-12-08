@@ -906,8 +906,7 @@ function render(){
   if(isOpen)L.forEach(x=>{
    h+='<div class="item '+(x.aj&&x.ok?"both":x.aj?"aj":x.ok?"ok":"")+'"><div class="txt"><b>'+x.n+'.</b>'+x.t+'</div><div class="btns">'+
    '<button class="'+(x.ok?"sel-ok":"")+'" data-i="'+x.i+'" data-v="ok" title="OK">'+BK.ok+'</button>'+
-   '<button class="'+(x.aj?"sel-aj":"")+'" data-i="'+x.i+'" data-v="aj" title="Ajustar">'+BK.aj+'</button>'+
-   '<button class="clr" data-i="'+x.i+'" data-v="" title="Limpar">↺</button></div></div>';
+   '<button class="'+(x.aj?"sel-aj":"")+'" data-i="'+x.i+'" data-v="aj" title="Ajustar">'+BK.aj+'</button>'+'</div></div>';
   });
  });
  $("sum").innerHTML=filtering?'<span>Mostrando <b>'+shown+'</b> de '+total+'</span>':

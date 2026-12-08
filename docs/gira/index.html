@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>VoDita · Checklist da gira</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--font-sans:system-ui,sans-serif;--background:#0f1115;--foreground:#e8e8ea;--card:#181b21;--border:#2e323b;--primary:#3b6cf6;--primary-foreground:#fff;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--head:#232a3a}
+@media (prefers-color-scheme: light){:root{--background:#f6f6f8;--foreground:#1b1d22;--card:#fff;--border:#d7d9df;--head:#e3e9f8}}
+body{background:var(--background);margin:0;padding:16px}
+*{box-sizing:border-box}
+.wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;font-family:var(--font-sans);color:var(--foreground)}
+.phone{width:340px;border:2px solid var(--border);border-radius:28px;padding:10px;background:var(--card)}
+.screen{position:relative;border-radius:20px;overflow:hidden;background:var(--background);border:1px solid var(--border)}
+.row{display:flex;gap:6px;align-items:center}
+.tabs{display:flex}
+.tabs button{flex:1;padding:9px;border:0;background:transparent;color:var(--foreground);opacity:.6;font-weight:600;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{border-color:var(--primary);opacity:1}
+.top{padding:8px 12px 4px}
+select,input[type=text],input[type=date]{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:13px}
+.search{display:flex;gap:6px;padding:6px 12px}
+.search input{flex:1}
+.mic{width:38px;border-radius:8px;border:1px solid var(--border);background:var(--primary);color:var(--primary-foreground);cursor:pointer;font-size:15px}
+.chips{display:flex;gap:6px;padding:2px 12px 6px}
+.chip{white-space:nowrap;font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}
+.chip.on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.sum{padding:2px 12px 8px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+.sum b{font-size:15px}
+.sum .f b{color:var(--danger)} .sum .a b{color:var(--warning)} .sum .o b{color:var(--success)}
+.list{max-height:430px;overflow-y:auto;padding:0 12px 8px}
+.ch{display:flex;align-items:center;gap:8px;background:var(--head);border-radius:10px;padding:9px 10px;margin:6px 0 4px;cursor:pointer;font-weight:700;font-size:13px}
+.ch .cn{flex:1}
+.ch .cs{display:flex;gap:6px;font-size:11px;font-weight:600}
+.ch i{font-style:normal;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
+.ch i.f{color:var(--danger)} .ch i.a{color:var(--warning)} .ch i.k{color:var(--success)}
+.item{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:5px 8px;margin-bottom:4px;background:var(--card)}
+.item.ok{border-color:var(--success)}
+.item.aj{border-color:var(--warning)}
+.item.both{border-color:var(--success);border-left:4px solid var(--warning)}
+.txt{flex:1;min-width:0;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}
+.txt b{opacity:.55;margin-right:4px}
+.btns{display:flex;gap:4px;flex:none}
+.btns button{width:42px;height:38px;padding:0;font-size:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--foreground);font-weight:600;cursor:pointer}
+.btns button.sel-ok{background:var(--success);color:#fff;border-color:var(--success)}
+.btns button.sel-aj{background:var(--warning);color:#000;border-color:var(--warning)}
+.btns button.clr{width:30px;opacity:.6;border-color:transparent}
+.empty{padding:10px 2px;font-size:13px;opacity:.7}
+.foot{padding:10px 12px;border-top:1px solid var(--border)}
+.go{width:100%;padding:11px;border-radius:12px;border:0;background:var(--success);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.notes{flex:1;min-width:230px;font-size:13px;line-height:1.5}
+.notes h4{margin:0 0 6px;font-size:14px}
+.notes ol{padding-left:18px;margin:0}
+.notes li{margin-bottom:6px}
+
+.ov{display:none;position:absolute;inset:0;background:var(--background);flex-direction:column;z-index:5}
+.ov.on{display:flex}
+.ovh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.ovh div{flex:1;min-width:0}
+.ovh h3{margin:0;font-size:15px}
+.ovh small{opacity:.7;font-size:11.5px}
+.ovh button{padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-weight:700;cursor:pointer}
+.ovb{flex:1;min-height:0;overflow-y:auto;padding:4px 12px 12px}
+.rs{display:flex;justify-content:space-between;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px;padding:7px 10px;border-radius:8px}
+.rs.f{color:var(--danger);background:rgba(239,68,68,.14)}
+.rs.a{color:var(--warning);background:rgba(245,158,11,.16)}
+.rc{font-size:11.5px;opacity:.65;margin:10px 0 2px;font-weight:700}
+.rr{display:flex;gap:10px;align-items:baseline;padding:3px 2px;border-bottom:1px solid var(--border)}
+.rn{font-size:24px;font-weight:800;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.rt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;opacity:.85}
+.rt em{font-style:normal;color:var(--success);font-size:11px;margin-left:4px}
+.bd{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;flex:none}
+.bd.f{background:var(--danger)}
+.bd.a{background:var(--warning)}
+.bd.k{background:var(--success)}
+.bds{display:inline-flex;gap:3px;align-self:center;flex:none}
+.rr .bd,.rr .bds{align-self:center}
+.none{padding:18px 4px;font-size:15px;font-weight:600;color:var(--success)}
+.btns button[data-v=ok]{color:var(--success)}
+.btns button[data-v=aj]{color:var(--warning)}
+.btns button.sel-ok{color:#fff}
+.btns button.sel-aj{color:#000}
+.btns button svg{display:block;margin:auto;pointer-events:none}
+.btns button{touch-action:manipulation}
+.btns button.clr{color:var(--foreground);font-size:15px}
+.ch .cs{align-items:center;gap:10px}
+.cc{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:800}
+.ch .bd{width:20px;height:20px}
+.foot{display:flex;gap:8px}
+.oc{flex:none;padding:0 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.oc b{background:var(--primary);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px}
+.ocin{width:100%;margin-top:10px;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font:14px/1.3 var(--font-sans);resize:none}
+.ocadd{width:100%;margin:6px 0 10px;padding:11px;border-radius:10px;border:0;background:var(--primary);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.ocr{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:8px 8px 8px 10px;margin-bottom:6px;background:var(--card);font-size:14px;line-height:1.3}
+.ocr span{flex:1;overflow-wrap:anywhere}
+.ocr button{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--foreground);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rt.wrap{white-space:normal}
+body{padding:0;margin:0}
+.wrap{display:block}
+.phone{width:100%;max-width:560px;margin:0 auto;border:0;border-radius:0;padding:0;background:var(--background);height:100vh;height:100dvh}
+.screen{display:flex;flex-direction:column;height:100%;border:0;border-radius:0}
+.list{flex:1;min-height:0;max-height:none}
+.foot{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.tabs .nw{flex:0 0 auto;align-self:center;margin:0 8px;border:1px solid var(--border);border-radius:99px;padding:4px 12px!important;font-size:12px;opacity:.8!important}
+.giraO{margin-top:6px}
+.mic.on{background:var(--danger)}
+</style></head><body>
+<div class="wrap">
+ <div class="phone"><div class="screen">
+  <div class="tabs"><button id="t1" class="on">Pré-gira</button><button id="t2">Pós-gira</button><button id="nw" class="nw" title="Novo checklist">Novo</button></div>
+  <div class="top"><div class="row">
+    <div style="flex:1"><input type="date" id="dt"></div>
+    <div style="flex:1.3"><select id="gira"><option>Exu e Pombagira</option><option>Desenvolvimento</option><option>Preto Velho e Erê</option><option>Caboclo e Marinheiro</option><option>Baiano e Boiadeiro</option><option>Outra…</option></select></div>
+  </div><input type="text" id="giraO" class="giraO" placeholder="Qual gira?" style="display:none"></div>
+  <div class="search"><input type="text" id="q" placeholder="Buscar item ou categoria…"><button class="mic" id="mic" title="Falar">🎤</button></div>
+  <div class="chips" id="st">
+   <span class="chip on" data-s="todos">Todos</span><span class="chip" data-s="pend">Faltam</span><span class="chip" data-s="aj">Ajustar</span><span class="chip" data-s="ok">OK</span>
+  </div>
+  <div class="sum" id="sum"></div>
+  <div class="list" id="list"></div>
+  <div class="ov" id="ov"><div class="ovh"><div><h3 id="ovt"></h3><small id="ovs"></small></div><button id="cl">Voltar</button></div><div class="ovb" id="rep"></div></div>
+  <div class="ov" id="ov2"><div class="ovh"><div><h3 id="oct"></h3><small>Divergências e coisas que encontrei fora do checklist</small></div><button id="oc-cl">Voltar</button></div>
+   <div class="ovb"><textarea id="ocin" class="ocin" rows="3" placeholder="Ex.: ventilador 2 quebrado, lâmpada do corredor queimada…"></textarea><button class="ocadd" id="ocadd">Adicionar</button><div id="ocl"></div></div></div>
+  <div class="foot"><button class="go" id="go">Ver lista para marcar na folha</button><button class="oc" id="oc">Ocorrências <b id="ocn">0</b></button></div>
+ </div></div>
+
+<script>
+const mk=a=>a.map(x=>({cat:x[0],n:x[1],t:x[2],ok:false,aj:false}));
+const PRE=mk([
+[
+"Ambientes, limpeza e circulação",
+"01",
+"Banheiro 1 limpo, abastecido e em ordem."
+],
+[
+"Ambientes, limpeza e circulação",
+"02",
+"Banheiro 2 limpo, abastecido e em ordem."
+],
+[
+"Ambientes, limpeza e circulação",
+"03",
+"Descargas dos banheiros funcionando adequadamente."
+],
+[
+"Ambientes, limpeza e circulação",
+"04",
+"Papel higiênico disponível nos dois banheiros."
+],
+[
+"Ambientes, limpeza e circulação",
+"05",
+"Aromatizador automático abastecido e funcionando (ciclo de 30 min)."
+],
+[
+"Ambientes, limpeza e circulação",
+"06",
+"Ralos da lavanderia, corredores e banheiros limpos e desobstruídos."
+],
+[
+"Ambientes, limpeza e circulação",
+"07",
+"Corredores e áreas de passagem com o chão seco."
+],
+[
+"Ambientes, limpeza e circulação",
+"08",
+"Salão e assistência sem lixo ou sujeira espalhada."
+],
+[
+"Ambientes, limpeza e circulação",
+"09",
+"Cadeiras da assistência limpas, alinhadas e em ordem."
+],
+[
+"Ambientes, limpeza e circulação",
+"10",
+"Lixeira da assistência vazia e disponível para uso."
+],
+[
+"Ambientes, limpeza e circulação",
+"11",
+"Cortinas entre a gira e a assistência fechadas, sem vãos visíveis para dentro da gira."
+],
+[
+"Ambientes, limpeza e circulação",
+"12",
+"Corda que divide a gira da assistência fechada."
+],
+[
+"Ambientes, limpeza e circulação",
+"13",
+"Cortinas afastadas de velas e de outras fontes de calor."
+],
+[
+"Ambientes, limpeza e circulação",
+"14",
+"Janela da área da assistência aberta."
+],
+[
+"Ambientes, limpeza e circulação",
+"15",
+"Tomadas da assistência protegidas e indisponíveis para uso dos consulentes."
+],
+[
+"Cozinha, lavanderia e instalações",
+"16",
+"Janela e cortina da cozinha fechadas."
+],
+[
+"Cozinha, lavanderia e instalações",
+"17",
+"Armário da Mãe de Santo, localizado na cozinha, devidamente trancado."
+],
+[
+"Cozinha, lavanderia e instalações",
+"18",
+"Registro do gás do fogão fechado/desligado."
+],
+[
+"Cozinha, lavanderia e instalações",
+"19",
+"Torneiras da cozinha e dos banheiros fechadas, sem água correndo ou gotejando."
+],
+[
+"Cozinha, lavanderia e instalações",
+"20",
+"Registros dos chuveiros bem fechados, sem vazamento ou gotejamento."
+],
+[
+"Cozinha, lavanderia e instalações",
+"21",
+"Mesa de alimentos limpa, organizada e pronta."
+],
+[
+"Cozinha, lavanderia e instalações",
+"22",
+"Área da lavanderia organizada e arrumada."
+],
+[
+"Cozinha, lavanderia e instalações",
+"23",
+"Luz da cozinha desligada."
+],
+[
+"Cozinha, lavanderia e instalações",
+"24",
+"Luz da lavanderia ligada."
+],
+[
+"Luzes, equipamentos e áudio",
+"25",
+"Luzes da assistência acesas."
+],
+[
+"Luzes, equipamentos e áudio",
+"26",
+"Varal de lâmpadas da assistência aceso."
+],
+[
+"Luzes, equipamentos e áudio",
+"27",
+"Iluminação RGB do espaço da gira acesa."
+],
+[
+"Luzes, equipamentos e áudio",
+"28",
+"Luzes gerais do espaço da gira acesas."
+],
+[
+"Luzes, equipamentos e áudio",
+"29",
+"Holofotes do congá ligados."
+],
+[
+"Luzes, equipamentos e áudio",
+"30",
+"Televisão ligada e funcionando."
+],
+[
+"Luzes, equipamentos e áudio",
+"31",
+"Tablet da avaliação carregado, conectado e funcionando."
+],
+[
+"Luzes, equipamentos e áudio",
+"32",
+"Pilhas do dispositivo de iluminação dos ogãs testadas e com carga."
+],
+[
+"Luzes, equipamentos e áudio",
+"33",
+"Ventiladores conectados às tomadas e prontos para funcionamento."
+],
+[
+"Luzes, equipamentos e áudio",
+"34",
+"Música ambiente ligada e funcionando."
+],
+[
+"Luzes, equipamentos e áudio",
+"35",
+"Microfone da Mãe Fabi pronto para funcionamento."
+],
+[
+"Acolhimento",
+"36",
+"Bebedouros abastecidos com água."
+],
+[
+"Acolhimento",
+"37",
+"Bebedouro conectado à tomada para resfriamento da água."
+],
+[
+"Acolhimento",
+"38",
+"Copos disponíveis junto aos bebedouros."
+],
+[
+"Acolhimento",
+"39",
+"Café pronto e organizado."
+],
+[
+"Acolhimento",
+"40",
+"Senhas dos passes conferidas e prontas para entrega."
+],
+[
+"Preparação ritual",
+"41",
+"Carvão do defumador/incensário separado e pronto para uso."
+],
+[
+"Preparação ritual",
+"42",
+"Ervas para a defumação disponíveis e conferidas."
+],
+[
+"Preparação ritual",
+"43",
+"Copo de água da defumação posicionado próximo ao defumador."
+],
+[
+"Preparação ritual",
+"44",
+"Vela da Lavanderia acesa."
+],
+[
+"Preparação ritual",
+"45",
+"Estoque de velas abastecido e porta-velas preparado para os guias que serão chamados no dia."
+],
+[
+"Preparação ritual",
+"46",
+"Café no altar da Vó Benedita conferido."
+],
+[
+"Preparação ritual",
+"47",
+"Velas destinadas a Exu acesas nos pontos definidos pela casa."
+],
+[
+"Preparação ritual",
+"48",
+"Despacho de Exu realizado na porteira/portão superior de saída."
+],
+[
+"Preparação ritual",
+"49",
+"Bebidas de Exus e Pombagiras conferidas no assentamento."
+],
+[
+"Preparação ritual",
+"50",
+"Vela acesa na cozinha, acompanhada de copo com água."
+],
+[
+"Preparação ritual",
+"51",
+"Comidas da mesa já servidas no assentamento de Egbé."
+],
+[
+"Preparação ritual",
+"52",
+"Pranchetas dos cambones disponíveis."
+],
+[
+"Preparação ritual",
+"53",
+"Materiais de apoio para cambonagem organizados."
+],
+[
+"Higiene, uniforme e hierarquia",
+"54",
+"Banho de ervas confirmado individualmente com todos os filhos de santo presentes."
+],
+[
+"Higiene, uniforme e hierarquia",
+"55",
+"Uniforme de cada filho de santo conferido: cor apropriada ao trabalho, limpo e bem passado."
+],
+[
+"Higiene, uniforme e hierarquia",
+"56",
+"Todos na área da gira descalços e sem relógios, celulares ou dispositivos pessoais no corpo."
+],
+[
+"Higiene, uniforme e hierarquia",
+"57",
+"Filhos de santo sem cargo usando somente guia de um único fio, conforme a hierarquia da casa."
+],
+[
+"Checagem final antes da abertura",
+"58",
+"Lavanderia, banheiros e áreas gerais sem objetos esquecidos por filhos da casa."
+],
+[
+"Checagem final antes da abertura",
+"59",
+"Cozinha trancada após a conclusão de todas as conferências internas."
+],
+[
+"Checagem final antes da abertura",
+"60",
+"Cavalete/placa retirado da calçada antes da abertura."
+],
+[
+"Checagem final antes da abertura",
+"61",
+"Chave do terreiro em local seguro e encontrável, em posse da Mãe Fabi."
+]
+]);
+const POS=mk([
+[
+"Início da ronda",
+"01",
+"Faxina, recolhimento e organização declarados concluídos."
+],
+[
+"Início da ronda",
+"02",
+"Nenhum filho de santo ainda executando afazeres."
+],
+[
+"Início da ronda",
+"03",
+"Convidados da assistência já saíram."
+],
+[
+"Início da ronda",
+"04",
+"Pessoas que aguardam transporte identificadas e acompanhadas."
+],
+[
+"Área da gira",
+"05",
+"Nenhuma pessoa permanece na área da gira."
+],
+[
+"Área da gira",
+"06",
+"Piso lavado, passado com pano, seco e sem resíduos."
+],
+[
+"Área da gira",
+"07",
+"Bancos e cadeiras empilhados e guardados."
+],
+[
+"Área da gira",
+"08",
+"Objetos de entidades e médiuns recolhidos."
+],
+[
+"Área da gira",
+"09",
+"Caixas organizadoras empilhadas; excessos levados para casa."
+],
+[
+"Área da gira",
+"10",
+"Bebidas alcoólicas tampadas e guardadas no local próprio."
+],
+[
+"Área da gira",
+"11",
+"Sem copos, pratos, garrafas, alimentos ou utensílios espalhados."
+],
+[
+"Área da gira",
+"12",
+"Área dos atabaques livre de lixo e objetos indevidos."
+],
+[
+"Área da gira",
+"13",
+"Bebedouro dos filhos cheio, desligado e com o entorno livre."
+],
+[
+"Área da gira",
+"14",
+"Café e copo do altar da Vó Benedita retirados; copo lavado."
+],
+[
+"Área da gira",
+"15",
+"Porta entre a gira e a assistência fechada."
+],
+[
+"Área da gira",
+"16",
+"Cortina divisória afastada das velas."
+],
+[
+"Área da gira",
+"17",
+"Sem roupas, calçados, bolsas, celulares, guias, panos ou toalhas esquecidos."
+],
+[
+"Assistência",
+"18",
+"Piso lavado, passado com pano e seco."
+],
+[
+"Assistência",
+"19",
+"Cadeiras empilhadas no local definido."
+],
+[
+"Assistência",
+"20",
+"Sem objetos esquecidos nas cadeiras ou no ambiente."
+],
+[
+"Assistência",
+"21",
+"Lixeira vazia; lixo levado à área de serviço ou à rua."
+],
+[
+"Assistência",
+"22",
+"Mesa de alimentos vazia, limpa e seca."
+],
+[
+"Assistência",
+"23",
+"Tomadas protegidas e tampadas."
+],
+[
+"Assistência",
+"24",
+"Bebedouro abastecido e fora da tomada."
+],
+[
+"Assistência",
+"25",
+"Janela gradeada totalmente aberta e cortina fechada."
+],
+[
+"Assistência",
+"26",
+"Janela sem grade fechada, travada e com cortina fechada."
+],
+[
+"Cozinha",
+"27",
+"Louças e utensílios lavados, secos e guardados."
+],
+[
+"Cozinha",
+"28",
+"Pia vazia, limpa e seca."
+],
+[
+"Cozinha",
+"29",
+"Fogão limpo, botões desligados e bancada limpa."
+],
+[
+"Cozinha",
+"30",
+"Piso lavado, passado com pano e seco."
+],
+[
+"Cozinha",
+"31",
+"Mesa e vasilhames sem restos de alimentos."
+],
+[
+"Cozinha",
+"32",
+"Nenhum alimento permanece no terreiro durante a noite."
+],
+[
+"Cozinha",
+"33",
+"Sobras distribuídas, protegidas para retirada imediata ou retiradas."
+],
+[
+"Cozinha",
+"34",
+"Comidas de Egbé retiradas do altar e descartadas."
+],
+[
+"Cozinha",
+"35",
+"Lixeira vazia; lixo levado à área de serviço ou à rua."
+],
+[
+"Cozinha",
+"36",
+"Registro do gás fechado."
+],
+[
+"Cozinha",
+"37",
+"Torneira fechada e sem gotejamento."
+],
+[
+"Cozinha",
+"38",
+"Janela fechada, travada e com cortina fechada."
+],
+[
+"Cozinha",
+"39",
+"Geladeira ligada quando estiver funcionando; armário da Mãe de Santo trancado."
+],
+[
+"Cozinha",
+"40",
+"Luz apagada e porta da cozinha trancada."
+],
+[
+"Corredores",
+"41",
+"Corredor superior lavado, seco e desimpedido."
+],
+[
+"Corredores",
+"42",
+"Corredor inferior lavado, seco e desimpedido."
+],
+[
+"Corredores",
+"43",
+"Ralos dos corredores limpos, desobstruídos e com água sanitária conforme o fabricante."
+],
+[
+"Corredores",
+"44",
+"Corredores sem água acumulada, objetos ou pertences esquecidos."
+],
+[
+"Corredores",
+"45",
+"Nenhuma pessoa permanece nos corredores."
+],
+[
+"Lavanderia",
+"46",
+"Nenhuma pessoa permanece na lavanderia/área de serviço."
+],
+[
+"Lavanderia",
+"47",
+"Piso da lavanderia lavado e seco."
+],
+[
+"Lavanderia",
+"48",
+"Ralo da lavanderia limpo, desobstruído e com água sanitária conforme o fabricante."
+],
+[
+"Lavanderia",
+"49",
+"Sem água parada em baldes ou recipientes."
+],
+[
+"Lavanderia",
+"50",
+"Vassouras, rodos e pás limpos e guardados."
+],
+[
+"Lavanderia",
+"51",
+"Produtos de limpeza fechados e guardados."
+],
+[
+"Lavanderia",
+"52",
+"Panos lavados; os molhados estão estendidos."
+],
+[
+"Lavanderia",
+"53",
+"Sem roupas, caixas, sacolas ou objetos espalhados."
+],
+[
+"Lavanderia",
+"54",
+"Defumador apagado e guardado na área de serviço."
+],
+[
+"Lavanderia",
+"55",
+"Copo da defumação recolhido, esvaziado e lavado."
+],
+[
+"Lavanderia",
+"56",
+"Lixo geral levado à área de serviço ou à rua."
+],
+[
+"Lavanderia",
+"57",
+"Luz da lavanderia apagada."
+],
+[
+"Banheiros",
+"58",
+"Nenhuma pessoa permanece nos banheiros."
+],
+[
+"Banheiros",
+"59",
+"Banheiros 1 e 2 lavados, com pisos secos e sem produto escorregadio."
+],
+[
+"Banheiros",
+"60",
+"Vasos limpos; cloro e produto sanitário aplicados separadamente conforme os rótulos."
+],
+[
+"Banheiros",
+"61",
+"Descargas testadas antes da aplicação dos produtos."
+],
+[
+"Banheiros",
+"62",
+"Pias limpas; torneiras fechadas e sem gotejamento."
+],
+[
+"Banheiros",
+"63",
+"Registros dos chuveiros fechados e sem gotejamento."
+],
+[
+"Banheiros",
+"64",
+"Chuveiros elétricos testados e mantidos ligados, com os registros de água fechados."
+],
+[
+"Banheiros",
+"65",
+"Ralos limpos, desobstruídos e com água sanitária conforme o fabricante."
+],
+[
+"Banheiros",
+"66",
+"Lixeiras vazias e papel higiênico abastecido."
+],
+[
+"Banheiros",
+"67",
+"Sem roupas ou objetos esquecidos."
+],
+[
+"Banheiros",
+"68",
+"Portas fechadas e destrancadas; luzes apagadas."
+],
+[
+"Elétrica, velas e segurança",
+"69",
+"Ventiladores desligados."
+],
+[
+"Elétrica, velas e segurança",
+"70",
+"Caixa de som desligada e fora da tomada."
+],
+[
+"Elétrica, velas e segurança",
+"71",
+"Microfone da Mãe Fabi e equipamentos da curimba desligados e fora da tomada."
+],
+[
+"Elétrica, velas e segurança",
+"72",
+"Televisão desligada e tablet guardado."
+],
+[
+"Elétrica, velas e segurança",
+"73",
+"RGB, holofotes, varal de lâmpadas e luzes gerais apagados."
+],
+[
+"Elétrica, velas e segurança",
+"74",
+"Bebedouros fora da tomada."
+],
+[
+"Elétrica, velas e segurança",
+"75",
+"Tomadas livres de equipamentos elétricos desnecessários."
+],
+[
+"Elétrica, velas e segurança",
+"76",
+"Câmeras de segurança ligadas."
+],
+[
+"Elétrica, velas e segurança",
+"77",
+"Velas remanescentes reunidas próximas ao congá."
+],
+[
+"Elétrica, velas e segurança",
+"78",
+"Vela da cozinha transferida ao congá, caso ainda estivesse acesa."
+],
+[
+"Elétrica, velas e segurança",
+"79",
+"Velas afastadas de cortinas, papéis, tecidos, madeira, plásticos e bebidas alcoólicas."
+],
+[
+"Elétrica, velas e segurança",
+"80",
+"Nenhum risco aparente de incêndio, fumaça ou cheiro de queimado."
+],
+[
+"Elétrica, velas e segurança",
+"81",
+"Copo de água da vela esvaziado, lavado e guardado."
+],
+[
+"Elétrica, velas e segurança",
+"82",
+"Sem cheiro de gás, água correndo ou equipamento aquecendo."
+],
+[
+"Liberação final",
+"83",
+"Todos recolheram seus pertences pessoais."
+],
+[
+"Liberação final",
+"84",
+"Guias, panos, toalhas e objetos rituais guardados."
+],
+[
+"Liberação final",
+"85",
+"Objetos encontrados entregues ao proprietário ou à Mãe Fabi."
+],
+[
+"Liberação final",
+"86",
+"Nada pertencente ao terreiro permanece na calçada."
+],
+[
+"Liberação final",
+"87",
+"Cavalete/placa recolhido e guardado."
+],
+[
+"Liberação final",
+"88",
+"Chave do terreiro em posse da Mãe Fabi."
+],
+[
+"Liberação final",
+"89",
+"Todos os ajustes concluídos; nada pendente."
+],
+[
+"Liberação final",
+"90",
+"Rota completa percorrida pela equipe de ronda."
+]
+]);
+let D=PRE,tabKey="pre",st="todos",open={};
+const $=id=>document.getElementById(id);
+const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7));
+$("dt").value=d.toISOString().slice(0,10);
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const falta=x=>!x.ok&&!x.aj;
+function render(){
+ const q=norm($("q").value),filtering=!!q||st!="todos";
+ const match=x=>(st=="todos"||(st=="pend"&&falta(x))||(st=="ok"&&x.ok)||(st=="aj"&&x.aj))&&(!q||norm(x.t+" "+x.cat+" "+x.n).includes(q));
+ const total=D.length,nF=D.filter(falta).length,nA=D.filter(x=>x.aj).length,nO=D.filter(x=>x.ok).length;
+ let shown=0,h="";
+ [...new Set(D.map(x=>x.cat))].forEach(c=>{
+  const all=D.map((x,i)=>({...x,i})).filter(x=>x.cat==c),L=all.filter(match);
+  if(filtering&&!L.length)return;
+  shown+=L.length;
+  const key=tabKey+"|"+c,isOpen=open[key]!==undefined?open[key]:filtering;
+  const cf=all.filter(falta).length,ca=all.filter(x=>x.aj).length;
+  h+='<div class="ch" data-k="'+key+'" data-o="'+(isOpen?1:0)+'"><span>'+(isOpen?"▾":"▸")+'</span><span class="cn">'+c+'</span><span class="cs">'+
+   (cf?'<span class="cc">'+IC.f+cf+'</span>':'')+(ca?'<span class="cc">'+IC.aj+ca+'</span>':'')+(!cf&&!ca?IC.ok:'')+'</span></div>';
+  if(isOpen)L.forEach(x=>{
+   h+='<div class="item '+(x.aj&&x.ok?"both":x.aj?"aj":x.ok?"ok":"")+'"><div class="txt"><b>'+x.n+'.</b>'+x.t+'</div><div class="btns">'+
+   '<button class="'+(x.ok?"sel-ok":"")+'" data-i="'+x.i+'" data-v="ok" title="OK">'+BK.ok+'</button>'+
+   '<button class="'+(x.aj?"sel-aj":"")+'" data-i="'+x.i+'" data-v="aj" title="Ajustar">'+BK.aj+'</button>'+
+   '<button class="clr" data-i="'+x.i+'" data-v="" title="Limpar">↺</button></div></div>';
+  });
+ });
+ $("sum").innerHTML=filtering?'<span>Mostrando <b>'+shown+'</b> de '+total+'</span>':
+  '<span class="f"><b>'+nF+'</b> faltam</span><span class="a"><b>'+nA+'</b> ajustar</span>';
+ ocCount();save();$("list").innerHTML=h||'<div class="empty">Nenhum item com esse filtro.</div>';
+}
+document.addEventListener("click",e=>{
+ const t=e.target,ch=t.closest(".ch"),bt=t.closest("button[data-v]");
+ if(bt&&bt.dataset.i){const it=D[bt.dataset.i],v=bt.dataset.v;if(v==""){it.ok=false;it.aj=false}else it[v]=!it[v];render()}
+ else if(t.dataset.s){st=t.dataset.s;open={};[...$("st").children].forEach(c=>c.classList.toggle("on",c==t));render()}
+ else if(ch){open[ch.dataset.k]=ch.dataset.o!="1";render()}
+});
+$("q").addEventListener("input",()=>{open={};render()});
+function tab(w){D=w?POS:PRE;tabKey=w?"pos":"pre";st="todos";open={};$("q").value="";
+ $("t1").classList.toggle("on",!w);$("t2").classList.toggle("on",w);
+ [...$("st").children].forEach(c=>c.classList.toggle("on",c.dataset.s=="todos"));render();}
+$("t1").onclick=()=>tab(0);$("t2").onclick=()=>tab(1);
+const BK={ok:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',aj:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'};
+const SV=(c,d)=>'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ const IC={f:'<span class="bd f">'+SV("#fff",'<path d="M6 6l12 12M18 6L6 18"/>')+'</span>',
+  aj:'<span class="bd a">'+SV("#000",'<path stroke-width="2.4" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>')+'</span>',
+  ok:'<span class="bd k">'+SV("#fff",'<path d="M5 12.5l4.5 4.5L19 7.5"/>')+'</span>'};
+const OC={pre:[],pos:[]},TRASH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>';
+function ocCount(){$("ocn").textContent=OC[tabKey].length}
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function showList(){
+ const dv=$("dt").value.split("-").reverse().join("/"),g=$("gira").value,nome=tabKey=="pre"?"Pré-gira":"Pós-gira";
+ const L=D.filter(x=>falta(x)||x.aj).sort((x,y)=>Number(x.n)-Number(y.n));
+ const nF=L.filter(falta).length,nA=L.length-nF;
+  const pill=x=>falta(x)?IC.f:x.ok?'<span class="bds">'+IC.aj+IC.ok+'</span>':IC.aj;
+ $("ovt").textContent=nome+" · "+dv;
+ $("ovs").textContent=g+" · "+nF+" faltam · "+nA+" ajustar · "+OC[tabKey].length+" ocorrências · o resto é OK";
+ const O=OC[tabKey];
+ const ocHtml=O.length?'<div class="rc">Ocorrências</div>'+O.map(t=>'<div class="rr"><span class="rn">!</span><span class="rt wrap">'+esc(t)+'</span></div>').join(""):"";
+ $("rep").innerHTML=(L.length||O.length)?L.map(x=>'<div class="rr"><span class="rn">'+Number(x.n)+'</span><span class="rt">'+esc(x.t)+'</span>'+pill(x)+'</div>').join("")+ocHtml:'<div class="none">Nada pendente. Tudo OK!</div>';
+ $("rep").scrollTop=0;$("ov").classList.add("on");
+}
+$("go").onclick=showList;
+$("cl").onclick=()=>$("ov").classList.remove("on");
+function renderOc(){$("ocl").innerHTML=OC[tabKey].map((t,i)=>'<div class="ocr"><span>'+esc(t)+'</span><button data-od="'+i+'" title="Excluir">'+TRASH+'</button></div>').join("")||'<div class="empty">Nenhuma ocorrência ainda.</div>';ocCount();save();}
+$("oc").onclick=()=>{$("oct").textContent="Ocorrências · "+(tabKey=="pre"?"Pré-gira":"Pós-gira");renderOc();$("ov2").classList.add("on")};
+$("oc-cl").onclick=()=>$("ov2").classList.remove("on");
+$("ocadd").onclick=()=>{const v=$("ocin").value.trim();if(!v)return;OC[tabKey].push(v);$("ocin").value="";renderOc()};
+$("ocl").onclick=e=>{const b=e.target.closest("button[data-od]");if(b){OC[tabKey].splice(+b.dataset.od,1);renderOc()}};
+const KEY="vodita-gira-v1";
+function giraToggle(){$("giraO").style.display=$("gira").value=="Outra…"?"block":"none"}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({dt:$("dt").value,g:$("gira").value,go:$("giraO").value,tab:tabKey,
+ pre:PRE.map(x=>[x.ok?1:0,x.aj?1:0]),pos:POS.map(x=>[x.ok?1:0,x.aj?1:0]),oc:OC}))}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(!j)return null;
+ [[PRE,j.pre],[POS,j.pos]].forEach(([A,B])=>{if(B&&B.length==A.length)A.forEach((x,i)=>{x.ok=!!B[i][0];x.aj=!!B[i][1]})});
+ if(j.oc){OC.pre=j.oc.pre||[];OC.pos=j.oc.pos||[]}
+ if(j.dt)$("dt").value=j.dt;
+ if(j.g)$("gira").value=j.g;
+ $("giraO").value=j.go||"";return j}catch(e){return null}}
+const origRender=render;
+$("dt").onchange=save;$("giraO").oninput=save;
+$("gira").onchange=()=>{giraToggle();save()};
+$("nw").onclick=()=>{if(!confirm("Começar um novo checklist? Isso apaga as marcações e as ocorrências deste aparelho."))return;
+ [PRE,POS].forEach(A=>A.forEach(x=>{x.ok=false;x.aj=false}));OC.pre=[];OC.pos=[];
+ try{localStorage.removeItem(KEY)}catch(e){}
+ const d2=new Date();d2.setDate(d2.getDate()+((6-d2.getDay()+7)%7));$("dt").value=d2.toISOString().slice(0,10);
+ $("gira").selectedIndex=0;$("giraO").value="";giraToggle();tab(0)};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("mic").onclick=()=>{
+ if(!SR){alert("Este navegador não tem busca por voz. No celular, use o Chrome.");return}
+ const rc=new SR();rc.lang="pt-BR";rc.interimResults=false;rc.maxAlternatives=1;
+ rc.onstart=()=>$("mic").classList.add("on");
+ rc.onend=()=>$("mic").classList.remove("on");
+ rc.onerror=()=>$("mic").classList.remove("on");
+ rc.onresult=e=>{$("q").value=e.results[0][0].transcript.replace(/[.,!?]+$/,"");open={};render()};
+ try{rc.start()}catch(e){}
+};
+const sv=load();giraToggle();
+if(sv&&sv.tab=="pos")tab(1);else render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body></html>

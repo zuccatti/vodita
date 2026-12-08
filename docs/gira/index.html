@@ -103,8 +103,6 @@ body{padding:0;margin:0}
 .tabs .nw{flex:0 0 auto;align-self:center;margin:0 8px;border:1px solid var(--border);border-radius:99px;padding:4px 12px!important;font-size:12px;opacity:.8!important}
 .giraO{margin-top:6px}
 .mic.on{background:var(--danger)}
-.ch.es{background:rgba(59,108,246,.18)}
-.item.lem{border-style:dashed}
 </style></head><body>
 <div class="wrap">
  <div class="phone"><div class="screen">
@@ -911,17 +909,20 @@ function render(){
    '<button class="'+(x.aj?"sel-aj":"")+'" data-i="'+x.i+'" data-v="aj" title="Ajustar">'+BK.aj+'</button>'+'</div></div>';
   });
  });
-const RL=LEMB[tabKey].filter(t=>st=="todos"&&(!q||norm(t+" estoque lembrete").includes(q)));
+const RL=ES[tabKey].map((x,i)=>({...x,i})).filter(x=>st=="todos"&&(!q||norm(x.t+" estoque").includes(q)));
  if(RL.length){const key=tabKey+"|__estoque",isOpen=open[key]!==undefined?open[key]:true;
-  h+='<div class="ch es" data-k="'+key+'" data-o="'+(isOpen?1:0)+'"><span>'+(isOpen?"▾":"▸")+'</span><span class="cn">Estoque · lembretes</span><span class="cs">📦</span></div>';
-  if(isOpen)RL.forEach(t=>{h+='<div class="item lem"><div class="txt">📷 '+esc(t)+'</div></div>'});}
+  h+='<div class="ch" data-k="'+key+'" data-o="'+(isOpen?1:0)+'"><span>'+(isOpen?"▾":"▸")+'</span><span class="cn">Estoque</span><span class="cs">📦</span></div>';
+  if(isOpen)RL.forEach(x=>{
+   h+='<div class="item '+(x.aj&&x.ok?"both":x.aj?"aj":x.ok?"ok":"")+'"><div class="txt">📷 '+esc(x.t)+'</div><div class="btns">'+
+   '<button class="'+(x.ok?"sel-ok":"")+'" data-e="1" data-i="'+x.i+'" data-v="ok" title="OK">'+BK.ok+'</button>'+
+   '<button class="'+(x.aj?"sel-aj":"")+'" data-e="1" data-i="'+x.i+'" data-v="aj" title="Ajustar">'+BK.aj+'</button></div></div>'});}
  $("sum").innerHTML=filtering?'<span>Mostrando <b>'+shown+'</b> de '+total+'</span>':
   '<span class="f"><b>'+nF+'</b> faltam</span><span class="a"><b>'+nA+'</b> ajustar</span>';
  ocCount();save();$("list").innerHTML=h||'<div class="empty">Nenhum item com esse filtro.</div>';
 }
 document.addEventListener("click",e=>{
  const t=e.target,ch=t.closest(".ch"),bt=t.closest("button[data-v]");
- if(bt&&bt.dataset.i){const it=D[bt.dataset.i],v=bt.dataset.v;if(v==""){it.ok=false;it.aj=false}else it[v]=!it[v];render()}
+ if(bt&&bt.dataset.i){const it=(bt.dataset.e?ES[tabKey]:D)[bt.dataset.i],v=bt.dataset.v;if(v==""){it.ok=false;it.aj=false}else it[v]=!it[v];render()}
  else if(t.dataset.s){st=t.dataset.s;open={};[...$("st").children].forEach(c=>c.classList.toggle("on",c==t));render()}
  else if(ch){open[ch.dataset.k]=ch.dataset.o!="1";render()}
 });
@@ -935,10 +936,11 @@ const SV=(c,d)=>'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" str
  const IC={f:'<span class="bd f">'+SV("#fff",'<path d="M6 6l12 12M18 6L6 18"/>')+'</span>',
   aj:'<span class="bd a">'+SV("#000",'<path stroke-width="2.4" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>')+'</span>',
   ok:'<span class="bd k">'+SV("#fff",'<path d="M5 12.5l4.5 4.5L19 7.5"/>')+'</span>'};
-// Lembretes de estoque: nao entram no resumo, nos filtros nem na lista da folha. Acrescente novos itens aqui.
-const LEMB={
- pre:["Tirar fotos do estoque das velas"],
- pos:["Tirar fotos do estoque das velas"]
+// Secao Estoque: itens marcaveis como os demais, mas FORA do resumo, dos filtros e da lista da folha.
+// Acrescente novos itens aqui (um texto por item).
+const ES={
+ pre:["Tirar fotos do estoque das velas"].map(t=>({t,ok:false,aj:false})),
+ pos:["Tirar fotos do estoque das velas"].map(t=>({t,ok:false,aj:false}))
 };
 const OC={pre:[],pos:[]},TRASH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>';
 function ocCount(){$("ocn").textContent=OC[tabKey].length}
@@ -965,9 +967,9 @@ $("ocl").onclick=e=>{const b=e.target.closest("button[data-od]");if(b){OC[tabKey
 const KEY="vodita-gira-v1";
 function giraToggle(){$("giraO").style.display=$("gira").value=="Outra…"?"block":"none"}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({dt:$("dt").value,g:$("gira").value,go:$("giraO").value,tab:tabKey,
- pre:PRE.map(x=>[x.ok?1:0,x.aj?1:0]),pos:POS.map(x=>[x.ok?1:0,x.aj?1:0]),oc:OC}))}catch(e){}}
+ pre:PRE.map(x=>[x.ok?1:0,x.aj?1:0]),pos:POS.map(x=>[x.ok?1:0,x.aj?1:0]),es:{pre:ES.pre.map(x=>[x.ok?1:0,x.aj?1:0]),pos:ES.pos.map(x=>[x.ok?1:0,x.aj?1:0])},oc:OC}))}catch(e){}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(!j)return null;
- [[PRE,j.pre],[POS,j.pos]].forEach(([A,B])=>{if(B&&B.length==A.length)A.forEach((x,i)=>{x.ok=!!B[i][0];x.aj=!!B[i][1]})});
+ [[PRE,j.pre],[POS,j.pos],[ES.pre,j.es&&j.es.pre],[ES.pos,j.es&&j.es.pos]].forEach(([A,B])=>{if(B&&B.length==A.length)A.forEach((x,i)=>{x.ok=!!B[i][0];x.aj=!!B[i][1]})});
  if(j.oc){OC.pre=j.oc.pre||[];OC.pos=j.oc.pos||[]}
  if(j.dt)$("dt").value=j.dt;
  if(j.g)$("gira").value=j.g;
@@ -976,7 +978,7 @@ const origRender=render;
 $("dt").onchange=save;$("giraO").oninput=save;
 $("gira").onchange=()=>{giraToggle();save()};
 $("nw").onclick=()=>{if(!confirm("Começar um novo checklist? Isso apaga as marcações e as ocorrências deste aparelho."))return;
- [PRE,POS].forEach(A=>A.forEach(x=>{x.ok=false;x.aj=false}));OC.pre=[];OC.pos=[];
+ [PRE,POS,ES.pre,ES.pos].forEach(A=>A.forEach(x=>{x.ok=false;x.aj=false}));OC.pre=[];OC.pos=[];
  try{localStorage.removeItem(KEY)}catch(e){}
  const d2=new Date();d2.setDate(d2.getDate()+((6-d2.getDay()+7)%7));$("dt").value=d2.toISOString().slice(0,10);
  $("gira").selectedIndex=0;$("giraO").value="";giraToggle();tab(0)};
